@@ -1,0 +1,6 @@
+patient_id,first_name,last_name,date_of_birth,gender,phone,email,diagnosis_code,diagnosis_description,encounter_date,practitioner_name
+P001,John,Doe,1980-05-15,male,555-0101,john.doe@email.com,E11.9,Type 2 diabetes mellitus without complications,2024-01-15,Dr. Smith
+P002,Jane,Smith,1975-08-22,female,555-0102,jane.smith@email.com,I10,Essential hypertension,2024-01-16,Dr. Johnson
+P003,Robert,Johnson,1990-03-10,male,555-0103,robert.j@email.com,J45.909,Unspecified asthma,2024-01-17,Dr. Smith
+P004,Mary,Williams,1985-11-30,female,555-0104,mary.w@email.com,E78.5,Hyperlipidemia,2024-01-18,Dr. Brown
+P005,Michael,Brown,1965-07-08,male,555-0105,michael.b@email.com,M79.3,Panniculitis,2024-01-19,Dr. Johnson

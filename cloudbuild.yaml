@@ -1,0 +1,58 @@
+# Cloud Build configuration for automated CI/CD
+# Triggers on push to main branch
+
+steps:
+  # Step 1: Build the container image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'gcr.io/$PROJECT_ID/healthcare-pipeline:$COMMIT_SHA'
+      - '-t'
+      - 'gcr.io/$PROJECT_ID/healthcare-pipeline:latest'
+      - '.'
+
+  # Step 2: Push the container image to Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'gcr.io/$PROJECT_ID/healthcare-pipeline:$COMMIT_SHA'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'gcr.io/$PROJECT_ID/healthcare-pipeline:latest'
+
+  # Step 3: Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'healthcare-pipeline'
+      - '--image'
+      - 'gcr.io/$PROJECT_ID/healthcare-pipeline:$COMMIT_SHA'
+      - '--region'
+      - 'us-central1'
+      - '--platform'
+      - 'managed'
+      - '--service-account'
+      - 'healthcare-pipeline@$PROJECT_ID.iam.gserviceaccount.com'
+      - '--memory'
+      - '1Gi'
+      - '--timeout'
+      - '600'
+      - '--max-instances'
+      - '10'
+      - '--no-allow-unauthenticated'
+
+# Store images in Container Registry
+images:
+  - 'gcr.io/$PROJECT_ID/healthcare-pipeline:$COMMIT_SHA'
+  - 'gcr.io/$PROJECT_ID/healthcare-pipeline:latest'
+
+# Build timeout
+timeout: 1200s
+
+options:
+  logging: CLOUD_LOGGING_ONLY

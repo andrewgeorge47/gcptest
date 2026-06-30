@@ -1,0 +1,18 @@
+# GCP Configuration
+gcp:
+  project_id: "your-gcp-project-id"
+  dataset_id: "healthcare_data"
+  table_id: "patient_fhir_records"
+  location: "US"
+  service_account_key_path: "path/to/service-account-key.json"
+
+# Google Sheets Configuration
+google_sheets:
+  spreadsheet_id: "your-spreadsheet-id-here"
+  sheet_name: "PatientData"
+  credentials_path: "path/to/google-sheets-credentials.json"
+
+# Data Processing
+processing:
+  batch_size: 100
+  log_level: "INFO"

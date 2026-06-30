@@ -1,0 +1,63 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+build/
+*.egg-info/
+.eggs/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation (not needed in container)
+*.md
+!README.md
+
+# Tests (not needed in production container)
+tests/
+test_*.py
+*_test.py
+
+# Local data files
+data/
+*.csv
+
+# Credentials (should never be in container)
+*.json
+credentials/
+service-account-key.json
+
+# Environment files
+.env
+.env.*
+
+# Scripts (not needed in container)
+setup.sh
+setup_scheduler.sh
+deploy.sh
+
+# Cloud Build
+cloudbuild.yaml
+
+# Logs
+*.log
+logs/

@@ -1,0 +1,26 @@
+# Google Cloud Platform
+google-cloud-bigquery>=3.14.0,<4.0.0
+google-auth>=2.25.0,<3.0.0
+google-auth-oauthlib>=1.2.0,<2.0.0
+google-auth-httplib2>=0.2.0,<1.0.0
+
+# Google Sheets API
+google-api-python-client>=2.111.0,<3.0.0
+gspread>=5.12.0,<6.0.0
+
+# FHIR
+fhir.resources>=7.1.0,<8.0.0
+
+# Data processing (use latest pandas compatible with Python 3.14)
+pandas>=2.2.0
+
+# Configuration and environment
+python-dotenv>=1.0.0,<2.0.0
+pyyaml>=6.0.0,<7.0.0
+
+# Web Service (Cloud Run)
+Flask>=3.0.0,<4.0.0
+gunicorn>=21.2.0,<22.0.0
+
+# Utilities
+requests>=2.31.0,<3.0.0
